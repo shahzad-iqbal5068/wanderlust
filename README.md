@@ -122,3 +122,92 @@ We extend our heartfelt gratitude for your invaluable contribution to our projec
   <img width="90%" src="https://contrib.rocks/image?repo=krishnaacharyaa/wanderlust" />
 </a>
 </div>
+
+
+Setting up the Project
+To setup the project locally follow the steps:
+
+Fork and Star the project.
+
+Clone your forked repository.
+
+git clone https://github.com/YOUR-USERNAME/wanderlust.git
+Download the required dependencies
+
+cd wanderlust
+npm run installer
+Set up your databases
+
+Make sure you install mongodb and run it on port 27017
+
+Option 1: mongoimport
+
+mongoimport --db wanderlust --collection posts --file ./data/sample_posts.json --jsonArray
+Option 2: Manual insertion using mongodb compass
+
+Create wanderlust db
+Create a new collection named posts in the wanderlust db
+Use ADD DATA option in the posts collection and use the content from backend/data/sample_posts.json file
+Set up Redis
+
+Make sure you install redis and run it in redis://127.0.0.1:6379
+Set up env variables
+
+# 1. Install curl if missing
+yum install -y curl
+
+# 2. Download and install nvm (Node Version Manager)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# 3. Load nvm into your shell
+source ~/.bashrc
+
+# 4. Install Node.js LTS (currently 18.x)
+nvm install --lts
+
+# 5. Check versions
+node -v
+npm -v
+
+cp backend/.env.sample backend/.env && cp frontend/.env.sample frontend/.env.local
+Launch the development server with npm start in the root directory of the repository.
+
+
+Request for Changes/Pull Requests
+To contribute to this project, you need to create a fork of the repository and then commit your changes to it. Follow these steps:
+
+Fork the repository if haven't done already from wanderlust
+
+Add your fork as a local project:
+
+# Using HTTPS
+git clone https://github.com/YOUR-USERNAME/wanderlust.git
+# Using SSH
+git clone git@github.com:YOUR-USERNAME/wanderlust.git
+Add git remote controls:
+
+# Using HTTPS
+git remote add fork https://github.com/YOUR-USERNAME/wanderlust.git
+git remote add upstream https://github.com/krishnaacharyaa/wanderlust.git
+# Using SSH
+git remote add fork git@github.com:YOUR-USERNAME/wanderlust.git
+git remote add upstream git@github.com:krishnaacharyaa/wanderlust.git
+Verify that you have your two git remotes:
+
+git remote -v
+For every individual PR follow these 2 steps:
+
+To stay up to date with the central repository:
+
+git pull upstream main
+Checkout a private from your main Branch
+
+# Switch to the main branch
+git switch main
+
+# Pull down any upstream changes
+git pull
+
+# Create a new branch to work on
+git switch --create bugfix/1234-name-of-the-issue
+Commit your changes, then push the branch to your fork with git push -u fork and open a pull request on the Wanderlust repository following the template provided.
